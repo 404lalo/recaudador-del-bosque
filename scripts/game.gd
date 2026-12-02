@@ -213,7 +213,7 @@ func _ready() -> void:
 	# Atajo de desarrollo: godot --path . scenes/level.tscn -- --desert
 	if "--desert" in OS.get_cmdline_user_args():
 		level_index = 1
-	for test in ["touch", "shots"]:  # pruebas automáticas: carpeta tests/
+	for test in ["touch", "shots", "itch", "device"]:  # pruebas automáticas: carpeta tests/
 		if "--test=" + test in OS.get_cmdline_user_args():
 			var t := Node.new()
 			t.set_script(load("res://tests/%s_test.gd" % test))
@@ -227,6 +227,7 @@ func _ready() -> void:
 # Se guardan en Imágenes\4TNature (Windows: C:\Users\<tú>\Pictures\4TNature).
 
 func _input(event: InputEvent) -> void:
+	_track_input_device(event)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F12:
 		take_screenshot()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F3:
@@ -597,14 +598,43 @@ var vibration := true
 const VIBRATION_MS := {"suave": 30, "media": 50, "fuerte": 80}
 
 
+var touch_seen := false  # el jugador tocó la pantalla (con el dedo, no con el ratón)
+
+
 ## ¿Se muestran los controles táctiles?
+## En "auto": siempre en celular (Android o navegador del celular). En PC solo después de
+## tocar la pantalla con el dedo, y se vuelven a ocultar al usar teclado, ratón o gamepad.
+## (Antes bastaba con DisplayServer.is_touchscreen_available(), pero varios navegadores
+## de PC y laptops con pantalla táctil responden que sí, y salían los botones en la PC.)
 func touch_active() -> bool:
 	match touch_mode:
 		"on":
 			return true
 		"off":
 			return false
-	return DisplayServer.is_touchscreen_available()
+	return is_mobile_device() or touch_seen
+
+
+func is_mobile_device() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
+
+## Cambia entre controles táctiles y de PC según lo último que usó el jugador (modo auto).
+func _track_input_device(event: InputEvent) -> void:
+	if touch_mode != "auto" or is_mobile_device():
+		return
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		return  # eventos simulados (ratón<->táctil): no cuentan
+	var now_touch := touch_seen
+	if event is InputEventScreenTouch and event.pressed:
+		now_touch = true
+	elif (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) and event.pressed:
+		now_touch = false
+	if now_touch != touch_seen:
+		touch_seen = now_touch
+		if touch_seen:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		settings_changed.emit()
 
 
 ## Atrapa el ratón para la cámara en PC. Con controles táctiles el puntero queda libre.
