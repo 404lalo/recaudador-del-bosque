@@ -1,0 +1,152 @@
+<p><strong>Cobra impuestos a los animales del reino… si puedes resolver sus acertijos.</strong></p>
+<p>Eres el nuevo recaudador del rey. Recorre 8 biomas, del Bosque Susurrante a la Cumbre del Rey, y cóbrale a cada animal. Ninguno paga a la primera: todos te retan con un acertijo. Si aciertas a la primera cobras el impuesto completo; si fallas, pagan menos… o nada.</p>
+<p>Y cuidado con los lobos. A mitad del camino te cortan el paso con una pregunta de cultura general. Si te equivocas, te roban parte de lo que llevas. Usa tus ganancias para comprar protección: un silbato, un perro guardián o una escolta armada.</p>
+<h3>Características</h3>
+<ul>
+<li>8 niveles con dificultad creciente: más animales, acertijos más difíciles y lobos más ladrones.</li>
+<li>16 animales con su propio impuesto y su propio acertijo.</li>
+<li>Bellotas doradas escondidas y monedas de bonus en plataformas.</li>
+<li>Movimiento con game feel: doble salto, dash, coyote time, input buffering y screenshake.</li>
+<li>Se juega con teclado y ratón, gamepad o pantalla táctil (joystick virtual y botones ajustables).</li>
+<li>Tutorial interactivo, menú de pausa y 3 ranuras de guardado.</li>
+<li>Cada partida se registra en una base de datos con leaderboard y un dashboard web.</li>
+</ul>
+<h3>Controles</h3>
+<table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Teclado y ratón</th>
+<th>Gamepad</th>
+<th>Táctil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moverse</td>
+<td>WASD / flechas</td>
+<td>Stick izquierdo</td>
+<td>Joystick (pulgar izquierdo)</td>
+</tr>
+<tr>
+<td>Cámara</td>
+<td>Ratón</td>
+<td>Stick derecho</td>
+<td>Arrastrar a la derecha</td>
+</tr>
+<tr>
+<td>Correr</td>
+<td>Shift</td>
+<td>LB</td>
+<td>Joystick a fondo</td>
+</tr>
+<tr>
+<td>Saltar (doble salto)</td>
+<td>Espacio</td>
+<td>A</td>
+<td>SALTAR</td>
+</tr>
+<tr>
+<td>Dash</td>
+<td>Q</td>
+<td>B</td>
+<td>DASH</td>
+</tr>
+<tr>
+<td>Hablar / cobrar</td>
+<td>E</td>
+<td>X</td>
+<td>HABLAR</td>
+</tr>
+<tr>
+<td>Pausa</td>
+<td>P</td>
+<td>Start</td>
+<td>Botón II</td>
+</tr>
+<tr>
+<td>Saltar tutorial</td>
+<td>Tab</td>
+<td>Back</td>
+<td>Botón en pantalla</td>
+</tr>
+</tbody>
+</table>
+<p>Si juegas en el navegador, haz clic en el juego para que tome el ratón. <strong>Esc</strong> lo libera.</p>
+<h3>Notas de la versión web</h3>
+<ul>
+<li>La versión web no se conecta a la base de datos ni al leaderboard: el servidor del proyecto corre en una PC local (HTTP) y el navegador no permite conectarse a él desde itch.io (HTTPS). El juego funciona completo; los eventos simplemente no se envían.</li>
+<li>El progreso y los ajustes sí se guardan en tu navegador.</li>
+<li>La primera carga descarga unos 150 MB; las siguientes son más rápidas.</li>
+<li>Para la experiencia completa con base de datos descarga el <strong>APK</strong> para Android o el proyecto desde GitHub.</li>
+</ul>
+<hr>
+<h2>Proceso de desarrollo</h2>
+<h3>Concepto inicial</h3>
+<p>La idea surgió de una pregunta: ¿cómo hacer un juego que enseñe sin sentirse como tarea? En lugar de poner un examen después de jugar, los acertijos son la mecánica central. Cobrar impuestos le da un objetivo claro y algo de humor, y el lobo que te roba agrega tensión. Público objetivo: estudiantes de 10 a 18 años y jugadores casuales, jugando en el celular o en la compu.</p>
+<h3>Diseño</h3>
+<p><strong>Core loop:</strong> explorar el bosque → encontrar un animal → resolver su acertijo → cobrar → sobrevivir al lobo → comprar protección → siguiente nivel.</p>
+<p>Decisiones clave:</p>
+<ul>
+<li>Equivocarse cuesta dinero, no te saca del juego. Así el jugador sigue intentando en lugar de frustrarse.</li>
+<li>Segundo intento con pago reducido: premia saber la respuesta, pero da otra oportunidad.</li>
+<li>La dificultad sube por nivel con cuatro perillas: número de animales, nivel de los acertijos, cuánto paga el segundo intento y cuánto roba el lobo.</li>
+<li>Niveles generados por código a partir de una tabla de datos, para poder ajustar la dificultad sin rehacer escenas.</li>
+</ul>
+<h3>Herramientas</h3>
+<ul>
+<li><strong>Godot 4.7</strong> y GDScript (juego).</li>
+<li><strong>Python, FastAPI y SQLite</strong> (servidor, base de datos, leaderboard y dashboard web).</li>
+<li><strong>Quaternius</strong>: Stylized Nature MegaKit y Ultimate Animated Animals (modelos 3D, CC0).</li>
+<li>Audio sintetizado por código dentro del juego (sin archivos de sonido).</li>
+<li><strong>Git y GitHub</strong> para trabajar en equipo.</li>
+<li><strong>IA (Claude)</strong> como apoyo de programación y depuración.</li>
+</ul>
+<h3>Etapas</h3>
+<ol>
+<li><strong>Prototipo:</strong> movimiento en tercera persona, animales y el primer sistema de acertijos.</li>
+<li><strong>Tutorial y menú:</strong> tutorial paso a paso con un Shiba instructor y un menú principal con escena 3D de fondo.</li>
+<li><strong>Persistencia y datos:</strong> guardado en 3 ranuras, base de datos con cada acción del jugador, leaderboard y dashboard web (dificultad por nivel, mapas de recorrido, audiencia).</li>
+<li><strong>Niveles:</strong> 8 biomas con dificultad creciente y nombres de animales que coinciden con sus modelos.</li>
+<li><strong>Game feel:</strong> coyote time, input buffering, screenshake por trauma y feedback visual y sonoro.</li>
+<li><strong>Móvil:</strong> controles táctiles con multitouch, ajustes de controles, vibración y exportación a Android.</li>
+<li><strong>Publicación:</strong> build web y página en itch.io.</li>
+</ol>
+<h3>Retos técnicos</h3>
+<ul>
+<li><strong>El juego se cerraba en Android tras jugar un rato.</strong> Leímos el registro del celular (logcat) y vimos que fallaba en el hilo de audio: la música en bucle leía unas muestras más allá del final del sonido. En PC no pasaba nada; Android cerraba la app. Lo resolvimos agregando un margen al final de cada sonido.</li>
+<li><strong>La cámara se metía bajo el piso.</strong> Cambiamos la cámara a un brazo con colisión (SpringArm3D) que la acerca al jugador cuando algo la tapa.</li>
+<li><strong>Moverse y saltar a la vez en pantalla táctil.</strong> Cada dedo se sigue por su índice, y los botones disparan las mismas acciones que el teclado, así el buffer y el coyote time funcionan igual.</li>
+<li><strong>Guardar sin internet.</strong> Los eventos se guardan en una cola local y se reenvían cuando el servidor vuelve, sin duplicarse.</li>
+<li><strong>Teclado en los acertijos.</strong> Después de fallar una opción, el foco se perdía; ahora pasa a la primera opción disponible.</li>
+</ul>
+<h3>Playtesting</h3>
+<p>Registramos cada partida en la base de datos:</p>
+<ul>
+<li>7 partidas, 41 minutos de juego y 76 acertijos respondidos, con 61 % de acierto.</li>
+<li>El Desierto Ardiente fue el nivel con más abandono: 11 intentos y solo 2 terminados.</li>
+</ul>
+<p>Con esos datos revisamos la dificultad del Desierto, encontramos el cierre en Android y ajustamos la intensidad del screenshake, que al principio casi no se notaba.</p>
+<h3>Lo que aprendimos y qué mejoraríamos</h3>
+<ul>
+<li>Medir cómo juega la gente cambia las decisiones: los datos mostraron problemas que no veíamos jugando nosotros.</li>
+<li>Probar en el dispositivo real desde el inicio. El error de Android solo apareció en el celular.</li>
+<li>En una siguiente versión: más acertijos diseñados junto con docentes, idioma inglés, personajes propios y leaderboard en línea.</li>
+</ul>
+<hr>
+<h2>Créditos</h2>
+<p><strong>Equipo 4TNature</strong></p>
+<ul>
+<li><strong>Luis Alonso España Gómez:</strong> programación base y prototipo, diseño de juego (movimiento, animales y acertijos).</li>
+<li><strong>Eduardo Alfonso Mata Cruz:</strong> programación y sistemas (base de datos, leaderboard y dashboard web), game feel, niveles y versión móvil.</li>
+<li><strong>Juan Ramón Ochoa Ochoa:</strong> concepto original del juego, QA y playtesting.</li>
+</ul>
+<p><strong>Recursos de terceros</strong></p>
+<ul>
+<li>Stylized Nature MegaKit, por Quaternius. Licencia CC0. https://quaternius.com</li>
+<li>Ultimate Animated Animals, por Quaternius. Licencia CC0. https://quaternius.com</li>
+<li>Motor Godot Engine 4.7. Licencia MIT. https://godotengine.org</li>
+<li>Música y efectos de sonido generados por código por el equipo.</li>
+</ul>
+<p><em>Proyecto desarrollado en la clase de Diseño de Videojuegos, impartida por el Dr. José Luis David Bonilla Carranza, Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI), Universidad de Guadalajara, 2026.</em></p>
+<p>Código fuente: https://github.com/404lalo/recaudador-del-bosque</p>
